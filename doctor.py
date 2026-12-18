@@ -50,13 +50,12 @@ def tools():
             missing.append(module)
     say(BAD if missing else OK, "Python packages",
         f"missing {', '.join(missing)}: pip install -r requirements.txt -r sandbox/requirements.txt" if missing else "all there")
-    for tool, why in [("node", "the widget"), ("npm", "the widget"), ("docker", "DemoStore's systems"), ("git", "the tags"),
-                      ("claude", "the build lessons (Claude Code)")]:
+    for tool, why in [("node", "the widget"), ("npm", "the widget"), ("docker", "DemoStore's systems"), ("git", "the tags")]:
         path = shutil.which(tool)
         if not path:
             say(WARN if tool in ("claude", "docker") else BAD, tool, f"not found, needed for {why}")
             continue
-        out = subprocess.run([tool, "--version"], capture_output=True, text=True, timeout=20, check=False).stdout.strip().splitlines()
+        out = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=20, check=False).stdout.strip().splitlines()
         say(OK, tool, out[0] if out else path)
     say(OK if (HERE / "widget" / "node_modules").exists() else WARN, "widget packages",
         "installed" if (HERE / "widget" / "node_modules").exists() else "not yet: cd widget && npm ci")
